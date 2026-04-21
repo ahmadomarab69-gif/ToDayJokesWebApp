@@ -1,0 +1,45 @@
+﻿@model ToDayJokesWebApp.Models.Jokes
+
+<h2>@Model.JokeQuestion</h2>
+<p>@Model.JokeAnswer</p>
+
+<hr />
+
+
+<h3>Comments</h3>
+
+@foreach (var comment in Model.Comments)
+{
+    <div>
+        <p>@comment.Content</p>
+        <small>@comment.CreatedAt</small>
+    </div>
+}
+
+<hr />
+
+<h3>Add Comment</h3>
+<form asp-action="AddComment" method="post">
+    <input type="hidden" name="JokeId" value="@Model.Id" />
+    <textarea name="content" rows="3" cols="40" placeholder="Write a comment..."></textarea>
+    <br />
+    <button type="submit">Submit</button>
+</form>
+
+<br />
+<a asp-action="Index">Back to List</a>
+
+
+
+<!-- عرض التعليقات -->
+@foreach (var comment in Model.Comments)
+{
+    <div>@comment.Content</div>
+}
+
+<!-- نموذج إضافة تعليق جديد -->
+<form asp-action="AddComment" method="post">
+    <input type="hidden" name="JokeId" value="@Model.Id" />
+    <textarea name="Content" placeholder="Write a comment..."></textarea>
+    <button type="submit">Submit</button>
+</form>
